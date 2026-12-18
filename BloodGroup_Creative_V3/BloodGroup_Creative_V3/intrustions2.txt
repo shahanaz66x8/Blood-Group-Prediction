@@ -1,0 +1,6 @@
+UI VERSION: CREATIVE V3
+Landing page brand: BioPrint AI
+The new landing page is intentionally very different from the previous white Bootstrap landing page.
+If the browser still shows the old page, the browser is connected to a different Django process/project on port 8000.
+Run this folder's run.bat and confirm the terminal says: Starting development server at http://127.0.0.1:8000/
+Then open http://127.0.0.1:8000/ and use Ctrl+F5.

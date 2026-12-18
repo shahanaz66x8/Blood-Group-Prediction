@@ -1,0 +1,4 @@
+UI UPDATE
+This package contains the same project functionality with a newly redesigned interface.
+If an older page is already open, stop the old Django server, extract this ZIP to a new folder, run run.bat, and hard-refresh the browser with Ctrl+F5.
+The UI stylesheet is also linked with a version query to avoid stale browser CSS cache.

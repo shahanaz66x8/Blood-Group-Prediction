@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Analyze Thermal Palm Image{% endblock %}
+{% block content %}
+<main class="content-wrap"><div class="container-fluid px-3 px-lg-5"><div class="content-panel upload-panel">
+<h1 class="page-title">Analyze Thermal Palm Image</h1><p class="page-subtitle">Step 2 of 3 - Upload a clear thermal palm image for Explainable CNN analysis</p>
+<form action="{% url 'PredictAction' %}" method="post" enctype="multipart/form-data" id="uploadForm">{% csrf_token %}
+<div class="row g-4 align-items-stretch"><div class="col-lg-7"><div class="dropzone" id="dropzone"><i class="bi bi-cloud-arrow-up upload-icon"></i><p>Drag &amp; drop image here</p><span class="mb-3">or</span><label for="fileInput" class="btn btn-main">Choose Thermal Image</label><input id="fileInput" class="d-none" type="file" name="t1" accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff" required><div class="small-note mt-3">Supports: JPG, PNG, JPEG, BMP, TIFF &nbsp;|&nbsp; Max size: 5MB</div></div></div>
+<div class="col-lg-5"><div class="preview-box"><div class="fw-bold mb-2">Preview</div><img id="previewImage" src="{% static 'hero_palm.jpg' %}" alt="Preview"></div></div></div>
+<div class="tips"><div class="tips-title"><i class="bi bi-lightbulb-fill me-2"></i>Tips for best results</div><div class="row g-2"><div class="col-md-4 tip-item"><i class="bi bi-brightness-high text-success me-2"></i>Ensure good lighting</div><div class="col-md-4 tip-item"><i class="bi bi-hand-index-thumb text-success me-2"></i>Place palm flat</div><div class="col-md-4 tip-item"><i class="bi bi-fullscreen text-success me-2"></i>Keep entire palm inside frame</div></div></div>
+<div class="stepper"><div class="step done"><div class="step-dot"><i class="bi bi-check"></i></div>Sign In</div><div class="step active"><div class="step-dot">2</div>Upload Image</div><div class="step"><div class="step-dot">3</div>View Results</div></div>
+<div class="text-center mt-4"><button class="btn btn-main px-5" type="submit"><i class="bi bi-stars me-2"></i>Run Blood Group Analysis</button></div>
+</form></div></div></main>
+{% endblock %}
+{% block scripts %}<script>const input=document.getElementById('fileInput'), preview=document.getElementById('previewImage'), zone=document.getElementById('dropzone'); input.addEventListener('change',()=>{if(input.files[0]) preview.src=URL.createObjectURL(input.files[0])}); ['dragenter','dragover'].forEach(e=>zone.addEventListener(e,x=>{x.preventDefault();zone.classList.add('border-primary')})); ['dragleave','drop'].forEach(e=>zone.addEventListener(e,x=>{x.preventDefault();zone.classList.remove('border-primary')})); zone.addEventListener('drop',e=>{if(e.dataTransfer.files.length){input.files=e.dataTransfer.files;preview.src=URL.createObjectURL(e.dataTransfer.files[0])}});</script>{% endblock %}

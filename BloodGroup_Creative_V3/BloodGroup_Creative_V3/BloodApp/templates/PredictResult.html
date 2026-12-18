@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Explainable CNN Prediction Result{% endblock %}
+{% block content %}
+<main class="content-wrap"><div class="container-fluid px-3 px-lg-5"><div class="content-panel result-panel">
+<h1 class="page-title">Explainable CNN Prediction Result</h1><p class="page-subtitle">Step 3 of 3 - Review the thermal palm analysis, prediction and explanation</p>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% else %}
+<div class="row g-3"><div class="col-lg-3"><div class="result-card text-center"><div class="result-label">Predicted Blood Group</div><div class="result-value">{{ blood_group }}</div><div class="text-success fw-semibold">(Positive / Negative as classified)</div><hr><div class="result-label">Confidence Score</div><div class="confidence-ring">{{ confidence_display }}%</div><div class="small text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>High Confidence</div></div></div>
+<div class="col-lg-4"><div class="result-card"><div class="result-label mb-2">Input Thermal Palm</div><img class="result-image" src="data:image/png;base64,{{ img }}" alt="Thermal palm result"></div></div>
+<div class="col-lg-5"><div class="result-card"><div class="result-label mb-2">Explainable CNN Heatmap (Grad-CAM)</div>{% if gradcam_img %}<img class="result-image" src="data:image/png;base64,{{ gradcam_img }}" alt="AI heatmap">{% else %}<div class="empty-state">Heatmap could not be generated for this sample.</div>{% endif %}</div></div></div>
+<div class="xai-note mt-3"><i class="bi bi-info-circle me-2"></i>{{ xai_text }}</div>
+<div class="stepper mt-4"><div class="step done"><div class="step-dot"><i class="bi bi-check"></i></div>Sign In</div><div class="step done"><div class="step-dot"><i class="bi bi-check"></i></div>Upload Image</div><div class="step active"><div class="step-dot">3</div>View Results</div></div>
+<div class="result-actions justify-content-end"><a class="btn btn-secondary" href="{% url 'Predict' %}"><i class="bi bi-upload me-2"></i>Analyze Another Palm</a><a class="btn btn-main" href="{% url 'PredictionHistory' %}"><i class="bi bi-clock-history me-2"></i>View History</a><button class="btn btn-green" onclick="window.print()"><i class="bi bi-download me-2"></i>Print / Save Report</button></div>
+<div class="alert alert-primary mt-3 mb-0"><i class="bi bi-info-circle me-2"></i>This is an AI prediction and not a medical diagnosis. Please confirm with a laboratory test.</div>
+{% endif %}</div></div></main>
+{% endblock %}

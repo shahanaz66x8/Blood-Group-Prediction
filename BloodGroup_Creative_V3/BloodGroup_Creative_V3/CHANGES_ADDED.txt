@@ -1,0 +1,57 @@
+# What Was Added
+
+This update adds **only** the three requested features on top of the existing,
+unmodified project (login, Gabor extraction, CNN training/prediction, logout,
+dataset, and trained model files are all untouched).
+
+## 1. Prediction Confidence Score
+- `BloodApp/views.py` → `PredictAction()` now also captures the full softmax
+  probability vector returned by the existing `cnn_model.predict()` call and
+  reports `max(probability) * 100` as the confidence, in addition to the
+  existing `argmax` class prediction. No prediction logic was changed.
+- Shown on the new **Prediction Result** page with a pure HTML/CSS progress bar.
+
+## 2. Prediction History
+- New model `PredictionHistory` in `BloodApp/models.py` (new table only —
+  no existing tables touched). Migration: `BloodApp/migrations/0001_initial.py`.
+- After every successful prediction, `PredictAction()` stores a copy of the
+  uploaded fingerprint image (in `BloodApp/static/history_images/`, separate
+  from the original working file used by the unmodified prediction pipeline),
+  plus the predicted blood group, confidence, date and time.
+- New page: `BloodApp/templates/PredictionHistory.html`, served by
+  `views.PredictionHistoryPage` at URL name `PredictionHistory`.
+
+## 3. Explainable AI (XAI)
+- Grad-CAM (`get_last_conv_layer_name`, `generate_gradcam_heatmap`,
+  `overlay_gradcam_on_image` in `views.py`) is computed against the **same**
+  loaded CNN model and the **same** predicted class — it only visualizes
+  which regions influenced the existing prediction; it does not replace or
+  retrain the model. If Grad-CAM cannot be generated for some reason, the
+  page still shows the (unaffected) prediction and a short note, per the
+  error-handling requirement.
+- Shown on the new **Prediction Result** page alongside a short textual
+  explanation.
+
+## UI Redesign
+- Pure HTML + CSS (no JavaScript, no frameworks). New stylesheet
+  `BloodApp/static/modern.css` is loaded alongside (not instead of) the
+  original `style.css`. All templates were restyled; the original inline
+  `<script>` validators were removed (per "no JavaScript" requirement) and
+  replaced with plain HTML `required` attributes.
+- New template `BloodApp/templates/PredictResult.html` is now used only for
+  the **prediction** result page (fingerprint image → predicted blood group →
+  confidence → XAI explanation → history-saved confirmation). The training
+  result page continues to use the original `UserScreen.html` unchanged in
+  behavior (only restyled).
+
+## Setup
+No new dependencies are required. From the `BloodGroup/` folder:
+
+```
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+`migrate` will create the new `PredictionHistory` table (the project's
+`db.sqlite3` had no tables previously, so this is a safe, additive step).
